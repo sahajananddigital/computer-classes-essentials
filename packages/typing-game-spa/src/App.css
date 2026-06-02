@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  --tm-bg: #0f172a;
+  --tm-card: rgba(30, 41, 59, 0.7);
+  --tm-border: rgba(255, 255, 255, 0.1);
+  --tm-primary: #3b82f6;
+  --tm-secondary: #8b5cf6;
+  --tm-accent: #10b981;
+  --tm-error: #ef4444;
+  --tm-text-light: #94a3b8;
+  --tm-text: #f8fafc;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+.tm-game-wrapper {
+  background: var(--tm-bg);
+  background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.2), transparent 40%),
+                    radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.2), transparent 40%);
+  color: var(--tm-text);
+  padding: 40px;
+  width: 100%;
+  min-height: 100vh;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.tm-hub-wrapper {
+  padding: 3rem;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--tm-bg);
+  color: var(--tm-text);
+}
+
+.tm-hub-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tm-hub-subtitle {
+  text-align: center;
+  color: #94a3b8;
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+}
+
+.tm-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.tm-hub-card {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  color: white;
+}
+
+.tm-hub-card h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #e2e8f0;
+}
+
+.tm-hub-card p {
+  color: #94a3b8;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.tm-hub-card:hover {
+  transform: translateY(-5px);
+  background: rgba(51, 65, 85, 0.8);
+  border-color: #38bdf8;
+  box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.2);
+}
+
+.tm-back-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #94a3b8;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  align-self: flex-start;
+  transition: all 0.2s ease;
+}
+
+.tm-back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+
+/* HUD */
+.tm-hud {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.tm-stat-box {
+  background: var(--tm-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--tm-border);
+  padding: 15px 25px;
+  border-radius: 16px;
+  text-align: center;
+  flex: 1;
+  margin: 0 10px;
+  transition: transform 0.3s ease;
+}
+
+.tm-stat-box:hover {
+  transform: translateY(-2px);
+}
+
+.tm-combo-box {
+  background: var(--tm-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--tm-border);
+  padding: 15px 25px;
+  border-radius: 16px;
+  text-align: center;
+  flex: 1;
+  margin: 0 10px;
+  transition: all 0.3s ease;
+}
+
+.tm-combo-active {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.3));
+  border-color: rgba(236, 72, 153, 0.5);
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);
+  transform: scale(1.05);
+}
+
+.tm-stat-label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--tm-text-light);
+  margin-bottom: 5px;
+}
+
+.tm-stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(to right, #60a5fa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Progress Track */
+.tm-progress-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.tm-progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--tm-primary), var(--tm-secondary));
+  border-radius: 4px;
+  transition: width 0.1s linear;
+}
+
+.tm-avatar {
+  position: absolute;
+  top: -15px;
+  font-size: 1.8rem;
+  transform: translateX(-50%);
+  transition: left 0.1s linear;
+  filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.8));
+}
+
+/* Typing Area */
+.tm-typing-area {
+  background: var(--tm-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--tm-border);
+  padding: 40px;
+  border-radius: 20px;
+  position: relative;
+}
+
+.tm-text {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.5rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.tm-typed {
+  color: var(--tm-text-light);
+}
+
+.tm-cursor {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-bottom: 2px solid var(--tm-accent);
+  animation: blink 1s step-end infinite;
+}
+
+.tm-upcoming {
+  color: var(--tm-text);
+}
+
+.tm-instructions {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--tm-text-light);
+  font-size: 0.9rem;
+  animation: pulse 2s infinite;
+}
+
+/* Results */
+.tm-results {
+  text-align: center;
+  background: var(--tm-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--tm-border);
+  padding: 50px;
+  border-radius: 20px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.tm-results h2 {
+  font-size: 3rem;
+  margin: 0 0 20px 0;
+  background: linear-gradient(to right, #10b981, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tm-results-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 40px;
+  font-size: 1.2rem;
+}
+
+.tm-restart-btn {
+  background: linear-gradient(135deg, var(--tm-primary), var(--tm-secondary));
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Outfit', sans-serif;
+}
+
+.tm-restart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.5);
+}
+
+@keyframes blink {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: var(--tm-accent); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@wp-monorepo/shared-ui",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "cp -r src/css/* ../../plugins/computer-classes-essentials/assets/css/"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "typing-master",
+  "version": "1.0.0",
+  "description": "A WordPress plugin that embeds an interactive typing speed test on any page or post.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "wp:dev": "wp-playground-cli server --mount=\"typing-master:/wordpress/wp-content/plugins/typing-master\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@wp-playground/cli": "^3.1.34"
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Master</title>
+  <link rel="stylesheet" href="./dist/typing-game.css">
+  <style>
+    /* Desktop specific overrides */
+    body {
+      background-color: #0f172a;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #typing-master-root {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  
+  <div id="typing-master-root"></div>
+
+  <!-- Mock the WordPress configuration object for offline use -->
+  <script>
+    window.typingMasterSettings = {
+      duration: 60,
+      difficulty: "medium",
+      passage: "The quick brown fox jumps over the lazy dog. This offline typing game runs smoothly on your desktop! Practice makes perfect when learning to type quickly. Focus on accuracy first, then gradually increase your speed without sacrificing precision.",
+      show_restart: true
+    };
+  </script>
+
+  <!-- Load the React SPA Bundle -->
+  <script type="module" src="./dist/typing-game.js"></script>
+
+</body>
+</html>

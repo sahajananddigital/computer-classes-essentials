@@ -1,0 +1,20 @@
+{
+  "name": "wp-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "plugins/*"
+  ],
+  "scripts": {
+    "build:ui": "npm run build --workspaces --if-present",
+    "test": "npm run test:ui && npm run test:e2e",
+    "test:ui": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "test:php": "cd plugins/computer-classes-essentials && phpunit",
+    "start:desktop": "npm run start --workspace=@wp-monorepo/typing-master-desktop",
+    "build:desktop": "npm run build --workspace=@wp-monorepo/typing-master-desktop"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0"
+  }
+}

@@ -1,0 +1,53 @@
+name: Build and Release Monorepo
+
+on:
+  push:
+    tags:
+      - 'v*.*.*' # Trigger when a version tag is pushed, e.g., v1.0.0
+
+jobs:
+  build-and-release:
+    runs-on: ${{ matrix.os }}
+    
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Monorepo Dependencies
+        run: npm ci
+
+      - name: Build Shared UI & React Apps
+        run: npm run build:ui
+
+      - name: Zip WordPress Plugin (Ubuntu Only)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          cd plugins
+          zip -r typing-master-wp-plugin.zip typing-master/
+          mv typing-master-wp-plugin.zip ../
+
+      - name: Build Electron Desktop Apps
+        run: npm run build:desktop --if-present
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            typing-master-wp-plugin.zip
+            packages/typing-master-desktop/dist/*.exe
+            packages/typing-master-desktop/dist/*.dmg
+            packages/typing-master-desktop/dist/*.AppImage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

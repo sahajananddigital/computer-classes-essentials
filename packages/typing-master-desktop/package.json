@@ -1,0 +1,32 @@
+{
+  "name": "@wp-monorepo/typing-master-desktop",
+  "version": "1.0.0",
+  "description": "Offline Desktop App for Typing Master",
+  "main": "main.js",
+  "scripts": {
+    "prestart": "mkdir -p dist && cp -r ../../plugins/typing-master/assets/dist/* ./dist/",
+    "start": "electron .",
+    "prebuild": "mkdir -p dist && cp -r ../../plugins/typing-master/assets/dist/* ./dist/",
+    "build": "electron-builder"
+  },
+  "author": "Multidots",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "29.1.4",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.multidots.typingmaster",
+    "productName": "Typing Master",
+    "mac": {
+      "category": "public.app-category.education"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
